@@ -129,6 +129,9 @@ Instead, render the real SwiftUI views offscreen:
   - Move an issue to In Progress when starting it, and add its PR to the board (In Progress). Closing/merging moves them
     to Done automatically.
   - `gh project item-edit --project-id PVT_kwHOAdIOVM4Bomky --id <item> --field-id <field> --single-select-option-id <option>`
+- Issue forms (`.github/ISSUE_TEMPLATE/`): *Bug report* (label `bug`) and *Monitor report* (label `compatibility`). For a
+  monitor report, add a row to `COMPATIBILITY.md` from what it ticks (link the issue in Notes), then close it. Only
+  list what someone actually tried.
 - Issues have a summary line, a **Competitors** section (table of what MonitorControl, Lunar, BetterDisplay and
   DisplayBuddy offer, with sources, plus "Our angle"), then Why / Scope. Mark unverified claims as such.
 - Website links to other sites open in a new tab (`target="_blank" rel="noopener"`), including links made in

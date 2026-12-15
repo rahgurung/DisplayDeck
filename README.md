@@ -96,6 +96,8 @@ DisplayDeck talks to monitors over **DDC/CI**, the control channel most displays
 
 When a display can't be controlled directly, its menu label reads **Software dimming** and DisplayDeck dims it in software instead.
 
+**Specific monitors:** see the [compatibility list](COMPATIBILITY.md), and [add yours](https://github.com/rahgurung/DisplayDeck/issues/new?template=monitor_report.yml), whether it works or not.
+
 ## 🔒 Privacy
 
 Release builds send a few **anonymous** usage signals to [TelemetryDeck](https://telemetrydeck.com) so I can see how many people use DisplayDeck and whether hardware control works on their monitors:

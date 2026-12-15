@@ -1,0 +1,80 @@
+name: Monitor report
+description: Tell us how DisplayDeck works with your monitor, good or bad. Reports go into the public compatibility list.
+title: "Monitor: "
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! A report that everything works is just as useful as one that something doesn't.
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor
+      description: Make and model, as on its label or in System Settings → Displays.
+      placeholder: e.g. BenQ EX271Q
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - USB-C or Thunderbolt, directly to the Mac
+        - DisplayPort (via adapter or cable)
+        - HDMI port on the Mac
+        - HDMI via an adapter
+        - Through a dock or hub
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: connection-details
+    attributes:
+      label: Adapter or dock, if any
+      placeholder: e.g. CalDigit TS4
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      placeholder: e.g. MacBook Pro M3 Pro
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DisplayDeck version
+      placeholder: e.g. 1.8
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: What does the monitor's card in DisplayDeck's menu say under its name?
+      options:
+        - Hardware (DDC)
+        - Software dimming
+        - Apple display
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      description: Tick everything that works. Leave unticked what doesn't, or what you didn't try.
+      options:
+        - label: Brightness (the monitor's own backlight)
+        - label: Contrast
+        - label: Volume (monitor speakers)
+        - label: Brightness keys
+        - label: Input switching
+        - label: Turning the monitor off (Settings → Displays → turn-off button)
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: Which inputs does the Input menu list, and do the names match the monitor's ports?
+      placeholder: e.g. DisplayPort 1, HDMI 1, HDMI 2, USB-C. All correct.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that doesn't work, or other notes

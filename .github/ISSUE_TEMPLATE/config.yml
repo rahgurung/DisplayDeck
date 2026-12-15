@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Compatibility list
+    url: https://github.com/rahgurung/DisplayDeck/blob/main/COMPATIBILITY.md
+    about: Monitors people have tried with DisplayDeck. Yours might already be there.
+  - name: How DisplayDeck compares
+    url: https://displaydeck.rahulgurung.com/compare
+    about: Features of DisplayDeck, MonitorControl, Lunar, BetterDisplay and DisplayBuddy, with sources.
