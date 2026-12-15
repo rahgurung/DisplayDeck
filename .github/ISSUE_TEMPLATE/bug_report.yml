@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in DisplayDeck doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the menu
+        2. Drag the BenQ's brightness slider
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: DisplayDeck version
+      description: Shown at the top of Settings, e.g. 1.8.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: e.g. macOS 15.4
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      placeholder: e.g. MacBook Air M2
+  - type: textarea
+    id: displays
+    attributes:
+      label: Monitors and how they're connected
+      description: Model, and the cable, port, adapter or dock in between. DDC problems usually depend on these.
+      placeholder: e.g. Dell U2723QE over USB-C, directly to the Mac
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots of the menu or Settings help a lot.
