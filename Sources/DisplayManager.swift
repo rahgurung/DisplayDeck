@@ -589,7 +589,8 @@ final class DisplayManager {
     private func retryIfFellBack(after reload: Int) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
             guard let self, reload == reloads else { return }  // Reloaded since.
-            if displays.contains(where: \.probing) { return retryIfFellBack(after: reload) }
+            // A monitor turned off from the menu is probed only once it's woken.
+            if displays.contains(where: { $0.probing && !$0.isOff }) { return retryIfFellBack(after: reload) }
             guard fallbackRetries < 3, displays.contains(where: \.fellBack) else { return }
             fallbackRetries += 1
             load()
