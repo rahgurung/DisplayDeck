@@ -3,6 +3,11 @@
 Release notes for each version. The Release workflow publishes the section matching the version it releases;
 patch releases (e.g. 1.1.1) fall back to the list of commits since the previous release.
 
+## 1.8.1
+
+### Fixed
+- **Monitors stuck on software dimming.** After a wake or reconnect, a monitor that works over DDC could sometimes end up on *Software dimming* until you pressed *Refresh displays*. DisplayDeck now notices and reconnects it by itself within a few seconds.
+
 ## 1.8
 
 ### New
