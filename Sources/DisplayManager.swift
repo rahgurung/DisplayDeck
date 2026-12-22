@@ -93,6 +93,7 @@ final class Display: Identifiable {
                 guard let self else { return }
                 if let result {
                     self.maxValues[.brightness] = result.max
+                    Self.answeredDDC.insert(self.monitorKey)
                     self.brightness = Double(result.current) / Double(result.max)
                     // Still at its minimum after a wake or reconnect: carry on dimming below it as before.
                     if self.brightness == 0, Self.dimsBelowMinimum, let level = Self.belowMinimum[self.monitorKey] {
@@ -211,6 +212,15 @@ final class Display: Identifiable {
     /// monitors that report serial 0, which then share input names.
     /// Identifies this monitor across reloads and reconnections, for settings kept per monitor.
     var monitorKey: String { "\(vendor)-\(CGDisplayModelNumber(id))-\(CGDisplaySerialNumber(id))" }
+
+    /// Monitors that have answered DDC on this Mac. One of them on software dimming most likely wasn't ready yet.
+    static var answeredDDC: Set<String> {
+        get { Set(UserDefaults.standard.stringArray(forKey: "ddcMonitors") ?? []) }
+        set { UserDefaults.standard.set(newValue.sorted(), forKey: "ddcMonitors") }
+    }
+
+    /// On software dimming although it has answered DDC before.
+    var fellBack: Bool { source == .gamma && !isOff && Self.answeredDDC.contains(monitorKey) }
 
     private static var savedInputNames: [String: [String: String]] {
         UserDefaults.standard.dictionary(forKey: "inputNames") as? [String: [String: String]] ?? [:]
@@ -520,6 +530,8 @@ final class DisplayManager {
     var displays: [Display] = []
     var isMirrored = false
     private var reloadWorkItem: DispatchWorkItem?
+    private var reloads = 0
+    private var fallbackRetries = 0
 
     init() {
         reload()
@@ -538,6 +550,12 @@ final class DisplayManager {
     }
 
     func reload() {
+        fallbackRetries = 0
+        load()
+    }
+
+    private func load() {
+        reloads += 1
         let ids = Mirroring.onlineDisplays()
         var channels = DDCChannel.discover()
         let externals = ids.filter { CGDisplayIsBuiltin($0) == 0 }
@@ -562,6 +580,21 @@ final class DisplayManager {
         isMirrored = Mirroring.isMirrored
         // The new Display objects start following straight away, and the check stops when nothing can follow.
         updateBrightnessSync(learnCurves: false)
+        retryIfFellBack(after: reloads)
+    }
+
+    /// Right after a wake or reconnect, a monitor can miss DDC (macOS hasn't set up its channel yet, or it doesn't
+    /// answer in time) and end up on software dimming until the next reload. Reloads again a few seconds later, up to
+    /// three times, as the Refresh button would.
+    private func retryIfFellBack(after reload: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            guard let self, reload == reloads else { return }  // Reloaded since.
+            // A monitor turned off from the menu is probed only once it's woken.
+            if displays.contains(where: { $0.probing && !$0.isOff }) { return retryIfFellBack(after: reload) }
+            guard fallbackRetries < 3, displays.contains(where: \.fellBack) else { return }
+            fallbackRetries += 1
+            load()
+        }
     }
 
     private func bestChannel(for id: CGDirectDisplayID, in channels: [(attributes: [String: Any], channel: DDCChannel)], onlyOne: Bool) -> Int? {
